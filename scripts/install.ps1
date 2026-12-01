@@ -26,7 +26,7 @@
 .EXAMPLE
     .\scripts\install.ps1 -Upgrade
 .EXAMPLE
-    .\scripts\install.ps1 -Version 0.3.0
+    .\scripts\install.ps1 -Version 0.4.0
 .EXAMPLE
     .\scripts\install.ps1 -Uninstall
 #>
@@ -196,7 +196,7 @@ function Invoke-TalkOpsInstaller {
             }
         }
         if (-not $latest) {
-            $latest = "0.3.0"
+            $latest = "0.4.0"
         }
         return $latest.Trim()
     }
@@ -219,13 +219,13 @@ function Invoke-TalkOpsInstaller {
         Write-Host "  -Local, -Editable   Force editable installation from local directory"
         Write-Host "  -Python <ver>       Python version to provision via uv (default: $DefaultPython)"
         Write-Host "  -Extras <extras>    Comma-separated pip extras (e.g. dev, sandboxes)"
-        Write-Host "  -Version <ver>      Exact version to install (e.g. 0.3.0)"
+        Write-Host "  -Version <ver>      Exact version to install (e.g. 0.4.0)"
         Write-Host "  -Force, -Upgrade    Force clean reinstall or upgrade to latest version"
         Write-Host "  -Reinstall          Reinstall package and refresh all dependencies"
         Write-Host "  -Uninstall          Uninstall talkops and remove binaries"
         Write-Host ""
         Write-Host "Environment Variables:" -ForegroundColor White
-        Write-Host "  TALKOPS_VERSION           Exact version to install (e.g. 0.3.0)"
+        Write-Host "  TALKOPS_VERSION           Exact version to install (e.g. 0.4.0)"
         Write-Host "  TALKOPS_SOURCE            pypi, git, or local (default: pypi)"
         Write-Host "  TALKOPS_EXTRAS            Comma-separated pip extras"
         Write-Host "  TALKOPS_PRERELEASE        uv pre-release strategy (default: allow)"
